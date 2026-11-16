@@ -1,0 +1,6 @@
+@Modsen_Edu_HostAddress = http://localhost:5033
+
+GET {{Modsen_Edu_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
