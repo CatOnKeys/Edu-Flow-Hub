@@ -14,6 +14,10 @@ public class AppDbContext : IdentityDbContext
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.Entity<LessonMaterial>().OwnsOne(material => material.FileInfo);
+
+        modelBuilder.Entity<Course>().HasMany(s => s.Students).WithMany();
     }
+
+
 }
 
