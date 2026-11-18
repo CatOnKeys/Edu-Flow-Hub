@@ -21,5 +21,12 @@ namespace Modsen_Edu.Controllers
             await _service.RegisterAsync(request);
             return Ok();
         }
+
+        [HttpPost("login")]
+        public async Task<IActionResult> LogIn(LoginRequest request)
+        {
+            var response = await _service.LogInAsync(request);
+            return Ok(response);
+        }
     }
 }
