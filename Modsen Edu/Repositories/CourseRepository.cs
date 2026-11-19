@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Modsen_Edu.DTOs;
 
 namespace Modsen_Edu.Repositories
 {
@@ -11,9 +12,27 @@ namespace Modsen_Edu.Repositories
             _context = context;
         }
 
-        public async Task<List<Course>> GetPublishedCoursesAsync()
+        public async Task<List<Course>> GetPublishedCoursesAsync(CourseQuery query)
         {
             var result = _context.Courses.AsNoTracking().Where(course => course.Status == CourseStatus.Published);
+
+            if(!string.IsNullOrWhiteSpace(query.Search))
+            {
+                var search = query.Search.Trim();
+                result = result.Where(c => c.Title.Contains(search));
+
+            }
+            if(query.Category != null)
+            {
+                result = result.Where(c => c.Category == query.Category.Value);
+            }
+            if(query.AuthorId != null)
+            {
+                var authorId = query.AuthorId.Trim(); 
+                result = result.Where(c => c.AuthorId == authorId);
+            }
+
+            result = result.OrderBy(c => c.Id).Skip((query.Page - 1) * query.PageSize).Take(query.PageSize);
             var list = await result.ToListAsync();
             return list;
         }

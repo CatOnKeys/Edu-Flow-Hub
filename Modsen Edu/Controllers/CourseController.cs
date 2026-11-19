@@ -19,9 +19,9 @@ namespace Modsen_Edu.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetCourses()
+        public async Task<IActionResult> GetCourses([FromQuery] CourseQuery query)
         {
-            var result = await _service.GetPublishedCoursesAsync();
+            var result = await _service.GetPublishedCoursesAsync(query);
             return Ok(result);
         }
 

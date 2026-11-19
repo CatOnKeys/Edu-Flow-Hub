@@ -16,9 +16,9 @@ namespace Modsen_Edu.Services
             _mapper = mapper;
         }
 
-        public async Task<List<CourseDTO>> GetPublishedCoursesAsync()
+        public async Task<List<CourseDTO>> GetPublishedCoursesAsync(CourseQuery query)
         {
-            var courses = await _repository.GetPublishedCoursesAsync();
+            var courses = await _repository.GetPublishedCoursesAsync(query);
             var result = _mapper.Map<List<CourseDTO>>(courses);
             return result;
         }
