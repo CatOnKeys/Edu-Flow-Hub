@@ -1,7 +1,14 @@
-﻿namespace Modsen_Edu.Repositories
+﻿using Modsen_Edu.DTOs;
+
+namespace Modsen_Edu.Repositories
 {
     public interface ICourseRepository
     {
-         Task<List<Course>> GetPublishedCoursesAsync();
+        Task<List<Course>> GetPublishedCoursesAsync(CourseQuery query);
+        Task<Course?> GetCourseByIdAsync(int id);
+        Task<Course> AddCourseAsync(Course course);
+        Task SaveChangesAsync();
+        Task DeleteCourseAsync(Course course);
+        Task<List<Course>> GetManageableCoursesAsync(string userId, bool isAdmin);
     }
 }
