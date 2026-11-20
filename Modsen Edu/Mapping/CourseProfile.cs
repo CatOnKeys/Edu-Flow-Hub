@@ -8,6 +8,7 @@ namespace Modsen_Edu.Mapping
         public CourseProfile()
         {
             CreateMap<Course, CourseDTO>();
+            CreateMap<LessonMaterial, MaterialDTO>();
         }
     }
 }

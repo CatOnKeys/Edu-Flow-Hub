@@ -50,6 +50,9 @@ builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<ICourseRepository, CourseRepository>();
 builder.Services.AddScoped<CourseService>();
 builder.Services.AddAutoMapper(typeof(CourseProfile));
+builder.Services.AddScoped<IFileStorageService, FileStorageService>();
+builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
+builder.Services.AddScoped<MaterialService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
