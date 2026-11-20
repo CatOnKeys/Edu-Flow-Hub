@@ -10,5 +10,7 @@ namespace Modsen_Edu.Repositories
         Task SaveChangesAsync();
         Task DeleteCourseAsync(Course course);
         Task<List<Course>> GetManageableCoursesAsync(string userId, bool isAdmin);
+        Task<bool> IsStudentEnrolledAsync(int courseId, string userId);
+        Task AddStudentToCourseAsync(Course course, string userId);
     }
 }

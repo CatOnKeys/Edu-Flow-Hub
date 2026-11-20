@@ -100,5 +100,18 @@ namespace Modsen_Edu.Controllers
             var result = await _service.ChangeCourseStatusAsync(id, request, userId, isAdmin);
             return Ok(result);
         }
+
+        [Authorize(Roles = "Student")]
+        [HttpPost("{id:int}/enrollments")]
+        public async Task<IActionResult> EnrollOnCourse(int id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+            {
+                throw new AuthenticationException("Вы не можете записаться на курс");
+            }
+            await _service.EnrollOnCourseAsync(id, userId);
+            return NoContent();
+        }
     }
 }

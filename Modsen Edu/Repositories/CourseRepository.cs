@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Modsen_Edu.DTOs;
+using Modsen_Edu.Exceptions;
 
 namespace Modsen_Edu.Repositories
 {
@@ -69,5 +70,22 @@ namespace Modsen_Edu.Repositories
             return result;        
         }
 
+        public async Task<bool> IsStudentEnrolledAsync(int courseId, string userId)
+        {
+            return await _context.Courses.Where(c => c.Id == courseId).SelectMany(c => c.Students).AnyAsync(s => s.Id == userId);
+        }
+
+        public async Task AddStudentToCourseAsync(Course course, string userId)
+        {
+            var student = await _context.Users.FindAsync(userId);
+
+            if (student == null)
+            {
+                throw new NotFoundException("Пользователь не найден");
+            }
+
+            course.Students.Add(student);
+            await _context.SaveChangesAsync();
+        }
     }
 }
