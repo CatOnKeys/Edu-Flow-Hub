@@ -133,5 +133,26 @@ namespace Modsen_Edu.Services
             var result = _mapper.Map<CourseDTO>(course);
             return result;
         }
+
+        public async Task EnrollOnCourseAsync(int id, string userId)
+        {
+            var course = await _repository.GetCourseByIdAsync(id);
+            if (course == null)
+            {
+                throw new NotFoundException("Курс не найден");
+            }
+            if (course.Status != CourseStatus.Published)
+            {
+                throw new CourseOperationException("Записаться можно только на опубликованный курс");
+
+            }
+            if (await _repository.IsStudentEnrolledAsync(id, userId))
+            {
+                throw new CourseOperationException("Студент уже записан на курс");
+
+            }
+
+            await _repository.AddStudentToCourseAsync(course, userId);
+        }
     }
 }
