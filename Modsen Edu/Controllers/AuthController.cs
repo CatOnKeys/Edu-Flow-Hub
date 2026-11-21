@@ -29,12 +29,5 @@ namespace Modsen_Edu.Controllers
             var response = await _service.LogInAsync(request);
             return Ok(response);
         }
-
-        [Authorize(Roles = "Teacher")]
-        [HttpGet("teacher-check")]
-        public IActionResult TeacherCheck()
-        {
-            return Ok("Доступ разрешён");
-        }
     }
 }

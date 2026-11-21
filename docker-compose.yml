@@ -1,17 +1,39 @@
 services:
+  db-service:
+    image: postgres:16
+    container_name: postgres_container
+    environment:
+      POSTGRES_USER: User
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      POSTGRES_DB: EDU
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U User -d EDU"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
 
- db-service:
-  image: postgres:16
-  container_name: postgres_container	
-  environment:
-   POSTGRES_USER: User
-   POSTGRES_PASSWORD: "user0510"
-   POSTGRES_DB: EDU
-  ports:
-   - "5432:5432"
-  volumes:
-   - postgres-data:/var/lib/postgresql/data
+  api-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__DefaultConnection: "Host=db-service;Port=5432;Database=EDU;Username=User;Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      Jwt__Key: "${JWT_KEY:?Set JWT_KEY in .env}"
+      FileStorage__Path: "/app/assets"
+    ports:
+      - "8080:8080"
+    volumes:
+      - assets-volume:/app/assets
+    depends_on:
+      db-service:
+        condition: service_healthy
 
 volumes:
- postgres-data:
- 
+  postgres-data:
+  assets-volume:
