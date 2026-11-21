@@ -50,5 +50,20 @@ namespace Modsen_Edu.Controllers
 
             return File(result.Stream, result.ContentType, result.FileName);
         }
+
+        [HttpGet]
+        [Authorize(Roles = "Student,Teacher,Admin")]
+        public async Task<IActionResult> GetByCourse(int courseId, [FromQuery] MaterialQuery query)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userId == null)
+            {
+                throw new AuthenticationException("Пользователь не найден");
+            }
+
+            var result = await _service.GetByCourse(courseId, query, userId, User.IsInRole("Admin"), User.IsInRole("Teacher"), User.IsInRole("Student"));
+            return Ok(result);
+        }
     }
 }

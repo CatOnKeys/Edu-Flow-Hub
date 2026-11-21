@@ -23,5 +23,11 @@ namespace Modsen_Edu.Repositories
             var result = await _context.LessonMaterials.AsNoTracking().FirstOrDefaultAsync(m => m.Id == materialId);
             return result;
         }
+
+        public async Task<List<LessonMaterial>> GetByCourseAsync(int courseId, int page, int pageSize)
+        {
+            return await _context.LessonMaterials.AsNoTracking().Where(material => material.CourseId == courseId).OrderBy(material => material.OrderNumber).ThenBy(material => material.Id)
+                .Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+        }
     }
 }

@@ -119,5 +119,40 @@ namespace Modsen_Edu.Services
                 FileName = $"material-{material.Id}{material.FileInfo.FileExtension}"
             };
         }
+
+        public async Task<List<MaterialDTO>> GetByCourse(int courseId, MaterialQuery query, string userId, bool isAdmin, bool isTeacher, bool isStudent)
+        {
+            var course = await _repository.GetCourseByIdAsync(courseId);
+
+            if (course == null)
+            {
+                throw new NotFoundException("курс не найден");
+            }
+            if (!isAdmin)
+            {
+                if (isTeacher)
+                {
+                    if (course.AuthorId != userId)
+                    {
+                        throw new ForbiddenException("Недостаточно парв");
+                    }
+                }
+                else if (isStudent)
+                {
+                    var isEnrolled = await _repository.IsStudentEnrolledAsync(courseId, userId);
+
+                    if (!isEnrolled)
+                    {
+                        throw new ForbiddenException("Нет доступа");
+                    }
+                }
+                else
+                {
+                    throw new ForbiddenException("Нет доступа");
+                }
+            }
+            var result = await _materialRepository.GetByCourseAsync(courseId, query.Page, query.PageSize);
+            return _mapper.Map<List<MaterialDTO>>(result);
+        }
     }
 }
