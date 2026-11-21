@@ -1,4 +1,6 @@
-﻿namespace Modsen_Edu.Repositories
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace Modsen_Edu.Repositories
 {
     public class MaterialRepository : IMaterialRepository
     {
@@ -14,6 +16,12 @@
             _context.LessonMaterials.Add(material);
             await _context.SaveChangesAsync();
             return material;
+        }
+
+        public async Task<LessonMaterial?> GetByIdAsync(int materialId)
+        {
+            var result = await _context.LessonMaterials.AsNoTracking().FirstOrDefaultAsync(m => m.Id == materialId);
+            return result;
         }
     }
 }

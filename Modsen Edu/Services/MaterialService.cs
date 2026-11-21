@@ -61,13 +61,63 @@ namespace Modsen_Edu.Services
                 }
                 catch
                 {
-                    // Очистка не удалась; не заменяем исходную ошибку БД.
+
                 }
 
                 throw;
             }
 
             return _mapper.Map<MaterialDTO>(material);
+        }
+
+        public async Task<MaterialDownloadResult> DownloadMaterial(int courseId, int materialId, string userId, bool isAdmin, bool isTeacher, bool isStudent)
+        {
+            var course = await _repository.GetCourseByIdAsync(courseId);
+
+            if (course == null)
+            {
+                throw new NotFoundException("курс не найден");
+            }
+
+            var material = await _materialRepository.GetByIdAsync(materialId);
+
+            if (material == null || material.CourseId != courseId)
+            {
+                throw new NotFoundException("Материал не найден");
+            }
+
+            if (!isAdmin)
+            {
+                if (isTeacher)
+                {
+                    if (course.AuthorId != userId)
+                    {
+                        throw new ForbiddenException("Недостаточно парв");
+                    }
+                }
+                else if (isStudent) 
+                {
+                    var isEnrolled = await _repository.IsStudentEnrolledAsync(courseId, userId);
+
+                    if (!isEnrolled)
+                    {
+                        throw new ForbiddenException("Нет доступа");
+                    }
+                }
+                else
+                {
+                    throw new ForbiddenException("Нет доступа");
+                }
+            }
+
+            var stream = await _service.OpenReadAsync(material.FileInfo.FilePath);
+
+            return new MaterialDownloadResult
+            {
+                Stream = stream,
+                ContentType = "application/octet-stream",
+                FileName = $"material-{material.Id}{material.FileInfo.FileExtension}"
+            };
         }
     }
 }

@@ -55,7 +55,7 @@ namespace Modsen_Edu.Services
                     }
                     catch
                     {
-                        // Очистка не удалась; сохраняем исходную ошибку записи.
+
                     }
                 }
 
@@ -81,6 +81,24 @@ namespace Modsen_Edu.Services
                 File.Delete(fullPath);
 
             return Task.CompletedTask;
+        }
+
+        public Task<Stream> OpenReadAsync(string filePath)
+        {
+            if (string.IsNullOrWhiteSpace(filePath) || Path.GetFileName(filePath) != filePath)
+            {
+                throw new ArgumentException("Неверный путь файла", nameof(filePath));
+            }
+
+            var fullPath = Path.Combine(_storagePath, filePath);
+
+            if (!File.Exists(fullPath))
+            {
+                throw new NotFoundException("Файл не найден");
+            }
+
+            Stream stream = File.OpenRead(fullPath);
+            return Task.FromResult(stream);
         }
     }
 }

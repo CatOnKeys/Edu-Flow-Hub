@@ -4,5 +4,6 @@
     {
         Task<FileMetadata> SaveAsync(IFormFile file);
         Task DeleteAsync(string filePath);
+        Task<Stream> OpenReadAsync(string filePath);
     }
 }
