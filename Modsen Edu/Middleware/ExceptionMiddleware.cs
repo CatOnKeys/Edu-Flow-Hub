@@ -41,6 +41,11 @@ namespace Modsen_Edu.Middleware
                 context.Response.StatusCode = StatusCodes.Status400BadRequest;
                 await context.Response.WriteAsJsonAsync(new { error = ex.Message });
             }
+            catch (UserOperationException ex)
+            {
+                context.Response.StatusCode = StatusCodes.Status400BadRequest;
+                await context.Response.WriteAsJsonAsync(new { error = ex.Message });
+            }
             catch (Exception)
             {
                 context.Response.StatusCode = StatusCodes.Status500InternalServerError;

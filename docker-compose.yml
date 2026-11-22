@@ -26,6 +26,8 @@ services:
       ConnectionStrings__DefaultConnection: "Host=db-service;Port=5432;Database=EDU;Username=User;Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
       Jwt__Key: "${JWT_KEY:?Set JWT_KEY in .env}"
       FileStorage__Path: "/app/assets"
+      Admin__UserName: "${ADMIN_USERNAME:?Set ADMIN_USERNAME in .env}"
+      Admin__Password: "${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}"
     ports:
       - "8080:8080"
     volumes:

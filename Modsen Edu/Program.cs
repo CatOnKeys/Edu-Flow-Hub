@@ -46,6 +46,7 @@ builder.Services
 
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<RoleInitializer>();
+builder.Services.AddScoped<AdminInitializer>();
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<ICourseRepository, CourseRepository>();
 builder.Services.AddScoped<CourseService>();
@@ -53,6 +54,8 @@ builder.Services.AddAutoMapper(typeof(CourseProfile));
 builder.Services.AddScoped<IFileStorageService, FileStorageService>();
 builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
 builder.Services.AddScoped<MaterialService>();
+builder.Services.AddScoped<AdminUserService>();
+
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -100,6 +103,9 @@ using (var scope = app.Services.CreateScope())
 
     var initializer = scope.ServiceProvider.GetRequiredService<RoleInitializer>();
     await initializer.CreateRolesAsync();
+
+    var adminInitializer = scope.ServiceProvider.GetRequiredService<AdminInitializer>();
+    await adminInitializer.CreateAdminAsync();
 }
 
 app.UseMiddleware<ExceptionMiddleware>();
