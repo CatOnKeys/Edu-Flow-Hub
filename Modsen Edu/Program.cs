@@ -47,6 +47,7 @@ builder.Services
 
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<RoleInitializer>();
+builder.Services.AddScoped<TestUsersInitializer>();
 builder.Services.AddScoped<AdminInitializer>();
 builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<ICourseRepository, CourseRepository>();
@@ -120,6 +121,11 @@ using (var scope = app.Services.CreateScope())
 
     var adminInitializer = scope.ServiceProvider.GetRequiredService<AdminInitializer>();
     await adminInitializer.CreateAdminAsync();
+
+    var testUsersInitializer = scope.ServiceProvider
+    .GetRequiredService<TestUsersInitializer>();
+
+    await testUsersInitializer.CreateTestUsersAsync();
 }
 
 app.UseMiddleware<ExceptionMiddleware>();

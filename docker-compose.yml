@@ -28,6 +28,7 @@ services:
       FileStorage__Path: "/app/assets"
       Admin__UserName: "${ADMIN_USERNAME:?Set ADMIN_USERNAME in .env}"
       Admin__Password: "${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}"
+      TestUsers__Enabled: ${SEED_TEST_USERS:-false}
     ports:
       - "8080:8080"
     volumes:
