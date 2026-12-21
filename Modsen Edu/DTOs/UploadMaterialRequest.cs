@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace Modsen_Edu.DTOs
 {
@@ -6,10 +7,12 @@ namespace Modsen_Edu.DTOs
     {
         [Required]
         [StringLength(200)]
-        public required string Title { get; set; } 
+        public required string Title { get; set; }
 
+        [Required]
         [Range(1, int.MaxValue)]
-        public int OrderNumber { get; set; }
+        [DefaultValue(1)]
+        public int? OrderNumber { get; set; }
 
         [Required]
         [EnumDataType(typeof(MaterialType))]

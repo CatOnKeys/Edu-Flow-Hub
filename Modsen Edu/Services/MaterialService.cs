@@ -36,6 +36,10 @@ namespace Modsen_Edu.Services
             {
                 throw new CourseOperationException("Некорректный тип материала");
             }
+            if (request.OrderNumber == null || request.OrderNumber < 1)
+            {
+                throw new CourseOperationException("Номер материала должен быть положительным числом");
+            }
 
             var fileInfo = await _service.SaveAsync(request.File);
 
@@ -43,7 +47,7 @@ namespace Modsen_Edu.Services
             {
                 CourseId = courseId,
                 Title = request.Title,
-                OrderNumber = request.OrderNumber,
+                OrderNumber = request.OrderNumber.Value,
                 MaterialType = request.MaterialType.Value,
                 CreatedAt = DateTime.UtcNow,
                 FileInfo = fileInfo
