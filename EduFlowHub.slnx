@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="EduFlowHub.Application/EduFlowHub.Application.csproj" Id="8d625efd-b888-45ef-8aee-8e061ab64028" />
+  <Project Path="EduFlowHub.Domain/EduFlowHub.Domain.csproj" Id="4fd6122d-8aa1-4345-92d5-7a4b9c477765" />
+  <Project Path="EduFlowHub.Infrastructure/EduFlowHub.Infrastructure.csproj" Id="108cbe4d-6c59-45a3-821c-7ac5cfb73494" />
+  <Project Path="EduFlowHub/EduFlowHub.csproj" />
+</Solution>
