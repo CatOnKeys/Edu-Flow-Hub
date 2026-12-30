@@ -1,11 +1,11 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
-COPY ["Modsen Edu/Modsen Edu.csproj", "./"]
-RUN dotnet restore "Modsen Edu.csproj"
+COPY ["EduFlowHub/EduFlowHub.csproj", "./"]
+RUN dotnet restore "EduFlowHub.csproj"
 
-COPY ["Modsen Edu/", "./"]
-RUN dotnet publish "Modsen Edu.csproj" -c Release -o /app/publish --no-restore
+COPY ["EduFlowHub/", "./"]
+RUN dotnet publish "EduFlowHub.csproj" -c Release -o /app/publish --no-restore
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
 WORKDIR /app
@@ -17,4 +17,4 @@ RUN mkdir -p /app/assets && chown -R $APP_UID:$APP_UID /app/assets
 USER $APP_UID
 
 EXPOSE 8080
-ENTRYPOINT ["dotnet", "Modsen Edu.dll"]
+ENTRYPOINT ["dotnet", "EduFlowHub.dll"]
